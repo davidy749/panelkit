@@ -47,3 +47,4 @@ packages = ["src/panelkit"]
 minversion = "7.0"
 addopts = "-ra --strict-markers"
 testpaths = ["tests"]
+pythonpath = ["."]
