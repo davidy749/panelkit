@@ -6,7 +6,7 @@ from dataclasses import dataclass
 
 import numpy as np
 
-from panelkit.estimators.base import _Fit, PanelEstimator
+from panelkit.estimators.base import PanelEstimator, _Fit
 from panelkit.transforms import demean, group_means
 from panelkit.utils import add_constant, lstsq_beta
 

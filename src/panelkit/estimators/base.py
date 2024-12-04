@@ -121,13 +121,20 @@ class PanelEstimator(ABC):
         tim = self.panel.time_ids
         if by_entity and by_time:
             return cov_mod.two_way_cluster_cov(
-                fit.design, fit.resid, ent, tim,
-                df_resid=fit.df_resid, n_params=fit.n_params,
+                fit.design,
+                fit.resid,
+                ent,
+                tim,
+                df_resid=fit.df_resid,
+                n_params=fit.n_params,
             )
         clusters = ent if by_entity else tim
         return cov_mod.cluster_cov(
-            fit.design, fit.resid, clusters,
-            df_resid=fit.df_resid, n_params=fit.n_params,
+            fit.design,
+            fit.resid,
+            clusters,
+            df_resid=fit.df_resid,
+            n_params=fit.n_params,
         )
 
     @staticmethod
