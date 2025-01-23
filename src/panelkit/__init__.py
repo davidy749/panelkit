@@ -17,6 +17,8 @@ Example
 
 from panelkit._version import __version__
 from panelkit.data import PanelData
+from panelkit.datasets import simulate_panel
+from panelkit.diagnostics import hausman, poolability_f_test
 from panelkit.estimators import (
     BetweenEstimator,
     FixedEffects,
@@ -33,4 +35,7 @@ __all__ = [
     "PooledOLS",
     "RandomEffects",
     "__version__",
+    "hausman",
+    "poolability_f_test",
+    "simulate_panel",
 ]
