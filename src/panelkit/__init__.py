@@ -21,6 +21,7 @@ from panelkit.datasets import simulate_panel
 from panelkit.diagnostics import hausman, poolability_f_test
 from panelkit.estimators import (
     BetweenEstimator,
+    FirstDifference,
     FixedEffects,
     PooledOLS,
     RandomEffects,
@@ -29,6 +30,7 @@ from panelkit.results import PanelResults
 
 __all__ = [
     "BetweenEstimator",
+    "FirstDifference",
     "FixedEffects",
     "PanelData",
     "PanelResults",
