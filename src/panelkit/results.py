@@ -49,6 +49,32 @@ class PanelResults:
         hi = self.params + crit * self.std_errors
         return pd.DataFrame({"lower": lo, "upper": hi})
 
+    # statsmodels-style aliases for ergonomics
+    @property
+    def bse(self) -> pd.Series:
+        return self.std_errors
+
+    @property
+    def tvalues(self) -> pd.Series:
+        return self.tstats
+
+    def wald_test(self, restrictions: dict[str, float]) -> tuple[float, int, float]:
+        """Joint Wald test that the named coefficients equal the given values.
+
+        ``restrictions={"x1": 0.0, "x2": 0.0}`` tests ``x1 = x2 = 0`` jointly.
+        Returns ``(statistic, df, pvalue)`` from a chi-squared distribution.
+        """
+        names = list(restrictions)
+        missing = [n for n in names if n not in self.params.index]
+        if missing:
+            raise KeyError(f"unknown coefficient(s): {missing}")
+        diff = np.array([self.params[n] - restrictions[n] for n in names])
+        sub_cov = self.cov.loc[names, names].to_numpy()
+        stat = float(diff @ np.linalg.solve(sub_cov, diff))
+        df = len(names)
+        pvalue = float(stats.chi2.sf(stat, df))
+        return stat, df, pvalue
+
     # -- presentation -------------------------------------------------------
     def summary_frame(self) -> pd.DataFrame:
         ci = self.conf_int()
