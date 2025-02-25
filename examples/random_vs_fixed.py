@@ -10,8 +10,11 @@ import panelkit as pk
 
 def main() -> None:
     df = pk.simulate_panel(
-        n_entities=150, n_periods=8, beta=(2.0, -1.0),
-        correlate_effect=0.0, seed=11,
+        n_entities=150,
+        n_periods=8,
+        beta=(2.0, -1.0),
+        correlate_effect=0.0,
+        seed=11,
     )
 
     fe = pk.FixedEffects(df, "y", ["x1", "x2"], entity="entity", time="time").fit()
