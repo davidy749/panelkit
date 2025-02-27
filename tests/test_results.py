@@ -1,4 +1,5 @@
 import numpy as np
+import pytest
 
 from panelkit.estimators import FixedEffects
 
@@ -33,3 +34,23 @@ def test_summary_frame_columns(fe_panel):
     frame = res.summary_frame()
     assert "coef" in frame.columns
     assert "std_err" in frame.columns
+
+
+def test_aliases_match(fe_panel):
+    res = _fit(fe_panel)
+    assert np.allclose(res.bse.to_numpy(), res.std_errors.to_numpy())
+    assert np.allclose(res.tvalues.to_numpy(), res.tstats.to_numpy())
+
+
+def test_wald_test_rejects_zero_slopes(fe_panel):
+    res = _fit(fe_panel)
+    stat, df, pvalue = res.wald_test({"x1": 0.0, "x2": 0.0})
+    assert df == 2
+    assert stat > 0
+    assert pvalue < 0.05
+
+
+def test_wald_test_unknown_coef(fe_panel):
+    res = _fit(fe_panel)
+    with pytest.raises(KeyError):
+        res.wald_test({"nope": 0.0})
