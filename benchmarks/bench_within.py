@@ -29,9 +29,9 @@ def main() -> None:
         x = panel.X(["x1", "x2"])
         ent = panel.entity_ids
 
-        t_demean = _time(lambda: demean(x, ent))
+        t_demean = _time(lambda x=x, ent=ent: demean(x, ent))
         model = pk.FixedEffects(df, "y", ["x1", "x2"], entity="entity", time="time")
-        t_fit = _time(lambda: model.fit(cov_type="clustered", cluster_entity=True))
+        t_fit = _time(lambda m=model: m.fit(cov_type="clustered", cluster_entity=True))
 
         n = n_entities * n_periods
         print(
