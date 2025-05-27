@@ -30,16 +30,29 @@ def robust_cov(
     ``kind`` selects the finite-sample adjustment:
 
     - ``HC0``: no adjustment.
-    - ``HC1``: multiply the meat by ``n / (n - k)`` (the default; matches
-      Stata's ``, robust``).
+    - ``HC1``: scale the meat by ``n / (n - k)`` (the default; matches Stata's
+      ``, robust``).
+    - ``HC2``: divide each squared residual by ``1 - h_ii``.
+    - ``HC3``: divide each squared residual by ``(1 - h_ii) ** 2`` (the most
+      conservative; good for small samples).
+
+    ``h_ii`` are the leverages, the diagonal of the hat matrix
+    ``X (X'X)^-1 X'``.
     """
     n, k = x.shape
     bread = inv_xtx(x)
-    meat = (x * resid[:, None]).T @ (x * resid[:, None])
-    if kind.upper() == "HC1":
+    weights = resid**2
+    kind_u = kind.upper()
+    if kind_u in {"HC2", "HC3"}:
+        leverage = np.einsum("ij,jk,ik->i", x, bread, x)
+        denom = 1.0 - leverage
+        weights = weights / (denom if kind_u == "HC2" else denom**2)
+    elif kind_u not in {"HC0", "HC1"}:
+        raise ValueError(f"unknown robust kind {kind!r}; use HC0/HC1/HC2/HC3")
+
+    meat = (x * weights[:, None]).T @ x
+    if kind_u == "HC1":
         meat *= n / (n - k)
-    elif kind.upper() != "HC0":
-        raise ValueError(f"unknown robust kind {kind!r}; use 'HC0' or 'HC1'")
     return bread @ meat @ bread
 
 
