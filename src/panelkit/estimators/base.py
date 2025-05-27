@@ -105,8 +105,8 @@ class PanelEstimator(ABC):
         ct = cov_type.lower()
         if ct in {"unadjusted", "classical", "homoskedastic"}:
             return cov_mod.classical_cov(fit.design, fit.resid, fit.df_resid)
-        if ct in {"robust", "hc1", "hc0"}:
-            kind = "HC0" if ct == "hc0" else "HC1"
+        if ct in {"robust", "hc0", "hc1", "hc2", "hc3"}:
+            kind = "HC1" if ct == "robust" else ct.upper()
             return cov_mod.robust_cov(fit.design, fit.resid, fit.df_resid, kind=kind)
         if ct in {"clustered", "cluster"}:
             return self._clustered(fit, cov_kwds)
