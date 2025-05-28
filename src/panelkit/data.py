@@ -48,6 +48,8 @@ class PanelData:
             raise PanelStructureError(f"time column {time!r} not found")
         if entity == time:
             raise PanelStructureError("entity and time columns must differ")
+        if frame[entity].isna().any() or frame[time].isna().any():
+            raise PanelStructureError("entity/time index columns must not contain NaN")
 
         ordered = frame.sort_values([entity, time], kind="stable").reset_index(
             drop=True
@@ -100,6 +102,11 @@ class PanelData:
             n_periods=n_periods,
             balanced=n_obs == n_entities * n_periods,
         )
+
+    @property
+    def is_balanced(self) -> bool:
+        """``True`` when every entity is observed in every period."""
+        return self.dims.balanced
 
     def counts_per_entity(self) -> np.ndarray:
         """Number of observations ``T_i`` for each entity, ordered by code."""
