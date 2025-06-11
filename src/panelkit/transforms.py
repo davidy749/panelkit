@@ -12,6 +12,21 @@ import numpy as np
 from panelkit.exceptions import DimensionError
 
 
+def within_r_squared(
+    y: np.ndarray, x: np.ndarray, slopes: np.ndarray, groups: np.ndarray
+) -> float:
+    """R-squared of the entity-demeaned fit, given estimated slopes.
+
+    Shared by the pooled and random-effects estimators so the "within" fit
+    statistic is computed identically everywhere.
+    """
+    yw = demean(y.reshape(-1, 1), groups).ravel()
+    xw = demean(x, groups)
+    resid = yw - xw @ slopes
+    denom = float(yw @ yw)
+    return 1.0 - float(resid @ resid) / denom if denom > 0 else 0.0
+
+
 def group_means(values: np.ndarray, groups: np.ndarray) -> np.ndarray:
     """Return the per-row group mean of ``values``.
 
