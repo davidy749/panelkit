@@ -95,6 +95,9 @@ class RandomEffects(PanelEstimator):
         resid_b = ybar - design_b @ beta_b
         sigma2_between = float(resid_b @ resid_b) / (n_entities - k - 1)
 
+        # TODO: for unbalanced panels the exact Swamy-Arora correction uses the
+        # trace term tr[(Z'Z)^-1 ...] rather than the mean group size; the
+        # difference is small for nearly-balanced panels but worth revisiting.
         t_bar = n / n_entities
         sigma2_mu = max(sigma2_between - sigma2_eps / t_bar, 0.0)
         return VarianceComponents(sigma2_epsilon=sigma2_eps, sigma2_mu=sigma2_mu)
