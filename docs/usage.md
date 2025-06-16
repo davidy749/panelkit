@@ -53,6 +53,7 @@ panels as well as balanced ones.
 model = pk.FixedEffects(df, "y", ["x1"], entity="entity", time="time")
 model.fit(cov_type="unadjusted")                         # classical
 model.fit(cov_type="robust")                             # HC1
+model.fit(cov_type="HC3")                                # HC2 / HC3 also available
 model.fit(cov_type="clustered", cluster_entity=True)     # one-way
 model.fit(cov_type="clustered", cluster_entity=True, cluster_time=True)  # two-way
 ```
