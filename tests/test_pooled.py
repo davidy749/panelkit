@@ -19,3 +19,11 @@ def test_robust_default(fe_panel):
         cov_type="robust"
     )
     assert np.all(res.std_errors.to_numpy() > 0)
+
+
+def test_hc3_via_estimator(fe_panel):
+    model = PooledOLS(fe_panel, "y", ["x1", "x2"], entity="firm", time="year")
+    hc1 = model.fit(cov_type="robust").std_errors
+    hc3 = model.fit(cov_type="HC3").std_errors
+    # HC3 is the more conservative correction
+    assert np.all(hc3.to_numpy() >= hc1.to_numpy())
