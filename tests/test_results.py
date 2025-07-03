@@ -54,3 +54,9 @@ def test_wald_test_unknown_coef(fe_panel):
     res = _fit(fe_panel)
     with pytest.raises(KeyError):
         res.wald_test({"nope": 0.0})
+
+
+def test_str_is_summary(fe_panel):
+    res = _fit(fe_panel)
+    assert str(res) == res.summary()
+    assert "FixedEffects" in repr(res)
