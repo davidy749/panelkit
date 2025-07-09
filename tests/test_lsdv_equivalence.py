@@ -42,8 +42,13 @@ def test_within_equals_lsdv_unbalanced(unbalanced_panel):
 
 def test_within_equals_lsdv_two_way(fe_panel):
     fe = FixedEffects(
-        fe_panel, "y", ["x1", "x2"], entity="firm", time="year",
-        entity_effects=True, time_effects=True,
+        fe_panel,
+        "y",
+        ["x1", "x2"],
+        entity="firm",
+        time="year",
+        entity_effects=True,
+        time_effects=True,
     ).fit()
     df = fe_panel.sort_values(["firm", "year"]).reset_index(drop=True)
     ent = df["firm"].to_numpy()
