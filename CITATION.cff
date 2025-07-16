@@ -1,0 +1,14 @@
+cff-version: 1.2.0
+message: "If you use panelkit in academic work, please cite it."
+title: "panelkit: panel data econometrics for Python"
+authors:
+  - family-names: Young
+    given-names: David
+version: 0.1.0
+license: MIT
+repository-code: "https://github.com/davidy749/panelkit"
+keywords:
+  - econometrics
+  - panel-data
+  - fixed-effects
+  - random-effects
