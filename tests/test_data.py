@@ -40,3 +40,15 @@ def test_counts_per_entity(fe_panel):
 def test_repr(fe_panel):
     pd_obj = PanelData(fe_panel, entity="firm", time="year")
     assert "balanced" in repr(pd_obj)
+
+
+def test_is_balanced_property(fe_panel, unbalanced_panel):
+    assert PanelData(fe_panel, entity="firm", time="year").is_balanced is True
+    assert PanelData(unbalanced_panel, entity="firm", time="year").is_balanced is False
+
+
+def test_nan_index_rejected(fe_panel):
+    bad = fe_panel.copy()
+    bad.loc[0, "firm"] = None
+    with pytest.raises(PanelStructureError):
+        PanelData(bad, entity="firm", time="year")
