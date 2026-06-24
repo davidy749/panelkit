@@ -105,6 +105,9 @@ class PanelResults:
         lines.append("=" * 64)
         return "\n".join(lines)
 
+    def __str__(self) -> str:
+        return self.summary()
+
     def __repr__(self) -> str:
         return (
             f"<PanelResults {self.estimator}: {len(self.params)} params, n={self.nobs}>"
