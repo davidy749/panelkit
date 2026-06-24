@@ -2,10 +2,8 @@
 
 from __future__ import annotations
 
-import numpy as np
-
 from panelkit.estimators.base import PanelEstimator, _Fit
-from panelkit.transforms import demean
+from panelkit.transforms import within_r_squared
 from panelkit.utils import add_constant, lstsq_beta
 
 
@@ -38,13 +36,7 @@ class PooledOLS(PanelEstimator):
             df_resid=n - k,
             n_params=k,
             rsquared=rsquared,
-            rsquared_within=self._within_r2(beta[1:]),
+            rsquared_within=within_r_squared(
+                self._y, self._x, beta[1:], self.panel.entity_ids
+            ),
         )
-
-    def _within_r2(self, slopes: np.ndarray) -> float:
-        ent = self.panel.entity_ids
-        yw = demean(self._y, ent).ravel()
-        xw = demean(self._x, ent)
-        resid = yw - xw @ slopes
-        denom = float(yw @ yw)
-        return 1.0 - float(resid @ resid) / denom if denom > 0 else 0.0
