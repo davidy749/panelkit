@@ -53,6 +53,16 @@ def test_two_way_cluster_is_psd(ols_setup):
     assert np.all(np.linalg.eigvalsh(cov) >= -1e-10)
 
 
+def test_hc3_largest(ols_setup):
+    x, resid = ols_setup
+    traces = {
+        kind: np.trace(robust_cov(x, resid, df_resid=197, kind=kind))
+        for kind in ("HC0", "HC2", "HC3")
+    }
+    # HC3 inflates more than HC2, which inflates more than HC0
+    assert traces["HC3"] > traces["HC2"] > traces["HC0"]
+
+
 def test_unknown_robust_kind(ols_setup):
     x, resid = ols_setup
     with pytest.raises(ValueError):
