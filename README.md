@@ -77,6 +77,14 @@ re = pk.RandomEffects(df, "y", ["x1", "x2"], entity="entity", time="time").fit()
 print(pk.hausman(fe, re))
 ```
 
+## Validation
+
+The within estimator is pinned against a brute-force least-squares-dummy-variable
+regression (one-way, two-way, and unbalanced) in the test suite, and the
+clustered/robust corrections follow the textbook finite-sample formulas, so the
+numbers line up with Stata's `xtreg` and R's `plm`. See `tests/` for the exact
+checks.
+
 ## Documentation
 
 - [Usage guide](docs/usage.md)
