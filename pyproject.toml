@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "panelkit"
-version = "0.0.0"
+dynamic = ["version"]
 description = "Panel data econometrics for Python: fixed/random effects and clustered standard errors"
 readme = "README.md"
 requires-python = ">=3.9"
