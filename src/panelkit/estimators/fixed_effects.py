@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import numpy as np
 
-from panelkit.estimators.base import _Fit, PanelEstimator
+from panelkit.estimators.base import PanelEstimator, _Fit
 from panelkit.exceptions import AbsorbError
 from panelkit.transforms import demean, two_way_demean
 from panelkit.utils import lstsq_beta
@@ -26,11 +26,18 @@ class FixedEffects(PanelEstimator):
 
     name = "FixedEffects"
 
-    def __init__(self, *args: object, entity_effects: bool = True,
-                 time_effects: bool = False, **kwargs: object) -> None:
+    def __init__(
+        self,
+        *args: object,
+        entity_effects: bool = True,
+        time_effects: bool = False,
+        **kwargs: object,
+    ) -> None:
         super().__init__(*args, **kwargs)  # type: ignore[arg-type]
         if not (entity_effects or time_effects):
-            raise AbsorbError("at least one of entity_effects/time_effects must be True")
+            raise AbsorbError(
+                "at least one of entity_effects/time_effects must be True"
+            )
         self.entity_effects = entity_effects
         self.time_effects = time_effects
 
@@ -66,7 +73,9 @@ class FixedEffects(PanelEstimator):
         )
 
     # -- helpers ------------------------------------------------------------
-    def _transform(self, values: np.ndarray, ent: np.ndarray, tim: np.ndarray) -> np.ndarray:
+    def _transform(
+        self, values: np.ndarray, ent: np.ndarray, tim: np.ndarray
+    ) -> np.ndarray:
         if self.entity_effects and self.time_effects:
             return two_way_demean(values, ent, tim)
         if self.entity_effects:

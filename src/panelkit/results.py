@@ -80,4 +80,6 @@ class PanelResults:
         return "\n".join(lines)
 
     def __repr__(self) -> str:
-        return f"<PanelResults {self.estimator}: {len(self.params)} params, n={self.nobs}>"
+        return (
+            f"<PanelResults {self.estimator}: {len(self.params)} params, n={self.nobs}>"
+        )

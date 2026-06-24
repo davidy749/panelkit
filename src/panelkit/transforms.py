@@ -59,7 +59,9 @@ def two_way_demean(
     return out
 
 
-def first_difference(values: np.ndarray, entity: np.ndarray, time: np.ndarray) -> np.ndarray:
+def first_difference(
+    values: np.ndarray, entity: np.ndarray, time: np.ndarray
+) -> np.ndarray:
     """Within-entity first differences, ordered by ``time``.
 
     Returns the differenced rows only; the first observation of each entity is

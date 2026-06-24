@@ -49,7 +49,9 @@ class PanelData:
         if entity == time:
             raise PanelStructureError("entity and time columns must differ")
 
-        ordered = frame.sort_values([entity, time], kind="stable").reset_index(drop=True)
+        ordered = frame.sort_values([entity, time], kind="stable").reset_index(
+            drop=True
+        )
         if ordered.duplicated([entity, time]).any():
             raise PanelStructureError(
                 "(entity, time) pairs are not unique; aggregate or de-duplicate first"
@@ -58,7 +60,9 @@ class PanelData:
         self._frame = ordered
         self._entity = entity
         self._time = time
-        self._entity_codes, self._entity_labels = pd.factorize(ordered[entity], sort=True)
+        self._entity_codes, self._entity_labels = pd.factorize(
+            ordered[entity], sort=True
+        )
         self._time_codes, self._time_labels = pd.factorize(ordered[time], sort=True)
 
     # -- index access -------------------------------------------------------
