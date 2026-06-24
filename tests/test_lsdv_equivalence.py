@@ -31,6 +31,15 @@ def test_within_equals_lsdv_one_way(fe_panel):
     assert np.allclose(fe.params.to_numpy(), lsdv, atol=1e-8)
 
 
+def test_within_equals_lsdv_unbalanced(unbalanced_panel):
+    fe = FixedEffects(
+        unbalanced_panel, "y", ["x1", "x2"], entity="firm", time="year"
+    ).fit()
+    df = unbalanced_panel.sort_values(["firm", "year"]).reset_index(drop=True)
+    lsdv = _lsdv_slopes(df, ["x1", "x2"], _dummy_columns(df["firm"].to_numpy()))
+    assert np.allclose(fe.params.to_numpy(), lsdv, atol=1e-8)
+
+
 def test_within_equals_lsdv_two_way(fe_panel):
     fe = FixedEffects(
         fe_panel, "y", ["x1", "x2"], entity="firm", time="year",
