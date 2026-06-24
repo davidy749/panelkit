@@ -1,0 +1,15 @@
+line-length = 88
+target-version = "py39"
+src = ["src", "tests"]
+
+[lint]
+select = ["E", "F", "W", "I", "UP", "B", "C4", "SIM", "NPY"]
+ignore = [
+    "E741",  # ambiguous variable names (i, t are natural in econometrics)
+]
+
+[lint.isort]
+known-first-party = ["panelkit"]
+
+[lint.per-file-ignores]
+"tests/*" = ["B"]
