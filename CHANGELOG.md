@@ -6,13 +6,13 @@ semantic versioning.
 
 ## [Unreleased]
 
-## [0.1.0]
+## [0.1.0] - 2026-06-25
 
 ### Added
-- `PanelData` long-format container with entity/time coding.
+- `PanelData` long-format container with entity/time coding and balance checks.
 - Estimators: `PooledOLS`, `BetweenEstimator`, `FixedEffects` (one-, two-way),
   `FirstDifference`, `RandomEffects` (Swamy-Arora).
-- Covariance: classical, robust (HC0/HC1), one- and two-way clustered.
+- Covariance: classical, robust (HC0/HC1/HC2/HC3), one- and two-way clustered.
 - Specification tests: `hausman`, `poolability_f_test`.
 - `simulate_panel` data generator and a `y ~ x1 + x2` formula parser.
 - `PanelResults` with `summary()`, confidence intervals, and a Wald test.
